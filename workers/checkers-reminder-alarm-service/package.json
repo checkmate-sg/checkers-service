@@ -18,6 +18,6 @@
     "vitest": "^3.2.4"
   },
   "dependencies": {
-    "grammy": "^1.38.4"
+    "grammy": "^1.48.0"
   }
 }
