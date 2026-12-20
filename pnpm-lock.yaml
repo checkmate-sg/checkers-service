@@ -268,8 +268,8 @@ importers:
   workers/checkers-chat-management-service:
     dependencies:
       grammy:
-        specifier: ^1.38.4
-        version: 1.38.4
+        specifier: ^1.48.0
+        version: 1.48.0
       hono:
         specifier: ^4.11.1
         version: 4.11.2
@@ -312,8 +312,8 @@ importers:
   workers/checkers-event-handler-service:
     dependencies:
       grammy:
-        specifier: ^1.38.4
-        version: 1.38.4
+        specifier: ^1.48.0
+        version: 1.48.0
     devDependencies:
       typescript:
         specifier: ^5.5.2
@@ -325,8 +325,8 @@ importers:
   workers/checkers-reminder-alarm-service:
     dependencies:
       grammy:
-        specifier: ^1.38.4
-        version: 1.38.4
+        specifier: ^1.48.0
+        version: 1.48.0
     devDependencies:
       '@cloudflare/vitest-pool-workers':
         specifier: ^0.11.1
@@ -344,8 +344,8 @@ importers:
   workers/checkers-webhook-service:
     dependencies:
       grammy:
-        specifier: ^1.38.4
-        version: 1.38.4
+        specifier: ^1.48.0
+        version: 1.48.0
       hono:
         specifier: ^4.11.1
         version: 4.11.2
@@ -1805,9 +1805,6 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
-
-  '@grammyjs/types@3.22.2':
-    resolution: {integrity: sha512-uu7DX2ezhnBPozL3bXHmwhLvaFsh59E4QyviNH4Cij7EdVekYrs6mCzeXsa2pDk30l3uXo7DBahlZLzTPtpYZg==}
 
   '@grammyjs/types@5.2.0':
     resolution: {integrity: sha512-URnzUV3rBEkEtsHz/+/na8uDJS45eD0vXGM73Ucps2nKpdVfhT4+EyYV8lDftazVRoWN2mT2hjMzMEbSPURBhA==}
@@ -4500,10 +4497,6 @@ packages:
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
     engines: {node: '>= 0.4'}
-
-  grammy@1.38.4:
-    resolution: {integrity: sha512-z07Kin3HgRwMdy40KUs+c9fmNBvGlSxGwcqY8NAH0a8KULGFYEMQaFAo3ge0V5tvmgr02Jgubkf54KjHLAMCbw==}
-    engines: {node: ^12.20.0 || >=14.13.1}
 
   grammy@1.48.0:
     resolution: {integrity: sha512-/QMphprJxroslpNCFR3SFQwOobjf6uCAmz+OzK94FAVvhQxG/NmKqnkLVhnKkcZ6hruwAFKka6+34Zzg5CjAiQ==}
@@ -7661,8 +7654,6 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@grammyjs/types@3.22.2': {}
-
   '@grammyjs/types@5.2.0': {}
 
   '@heroicons/react@2.2.0(react@18.3.1)':
@@ -10627,16 +10618,6 @@ snapshots:
       gopd: 1.2.0
 
   gopd@1.2.0: {}
-
-  grammy@1.38.4:
-    dependencies:
-      '@grammyjs/types': 3.22.2
-      abort-controller: 3.0.0
-      debug: 4.4.3
-      node-fetch: 2.7.0
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
 
   grammy@1.48.0:
     dependencies:

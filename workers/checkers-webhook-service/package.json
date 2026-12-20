@@ -17,7 +17,7 @@
 		"wrangler": "4.54.0"
 	},
 	"dependencies": {
-		"grammy": "^1.38.4",
+		"grammy": "^1.48.0",
 		"hono": "^4.11.1"
 	}
 }
