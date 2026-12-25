@@ -1,6 +1,7 @@
 import { Bot, Context, InlineKeyboard, Keyboard } from "grammy";
 
 import { getParameters } from "@/shared/helpers/parameters";
+import { describeError } from "@/shared/utils/logging";
 
 import { checkWhatsAppUser } from "./checkWhatsAppUser";
 import {
@@ -18,7 +19,7 @@ async function safeAnswerCallbackQuery(ctx: Context): Promise<void> {
     await ctx.answerCallbackQuery();
   } catch (err) {
     // Ignore "query is too old" errors - the button click is still valid
-    console.warn("Failed to answer callback query (likely expired):", err);
+    console.warn("Failed to answer callback query (likely expired):", describeError(err));
   }
 }
 
@@ -164,8 +165,13 @@ By the end, you'll be ready to make your first check and join CheckMate in actio
     try {
       // Verify quiz was actually completed via Typeform webhook
       const result = await env.CHECKERS_DB_SERVICE.findOneChecker({ telegramId });
-      console.log("QUIZ_COMPLETED: DB lookup result", JSON.stringify(result));
       const user = result.success ? result.data : null;
+      console.log("QUIZ_COMPLETED: DB lookup result", {
+        success: result.success,
+        error: result.error,
+        checkerId: user?._id,
+        isQuizComplete: user?.isQuizComplete,
+      });
 
       if (user?.isQuizComplete) {
         await ctx.reply(
@@ -189,7 +195,7 @@ By the end, you'll be ready to make your first check and join CheckMate in actio
         );
       }
     } catch (error) {
-      console.error("Error in QUIZ_COMPLETED callback:", error);
+      console.error("Error in QUIZ_COMPLETED callback:", describeError(error));
       await ctx.reply("An error occurred. Please try again or contact support.");
     }
   });
@@ -216,7 +222,7 @@ By the end, you'll be ready to make your first check and join CheckMate in actio
         await sendWAServicePrompt(ctx, env, telegramId, false);
       }
     } catch (error) {
-      console.error("Error checking WhatsApp user:", error);
+      console.error("Error checking WhatsApp user:", describeError(error));
       // On error, proceed anyway to not block onboarding
 
       await sendTGGroupPrompt(ctx, env, telegramId, true);
@@ -241,7 +247,7 @@ By the end, you'll be ready to make your first check and join CheckMate in actio
         await sendTGGroupPrompt(ctx, env, telegramId, false);
       }
     } catch (error) {
-      console.error("Error checking Telegram group membership:", error);
+      console.error("Error checking Telegram group membership:", describeError(error));
       // On error, show the prompt again (user likely not in group)
       await sendTGGroupPrompt(ctx, env, telegramId, false);
     }
@@ -558,7 +564,7 @@ async function handleOTPInput(
         await sendOTPPrompt(ctx, env, telegramId, whatsappId, user._id!);
         break;
       default:
-        console.error(`OTP error for ${telegramId}: ${result.message}`);
+        console.error(`OTP error for checker ${user._id}: ${result.message}`);
         await ctx.reply("Apologies - an error occurred, please try again later.");
     }
   }
@@ -599,7 +605,7 @@ async function sendOTPPrompt(
     .text("Get a new OTP", "SEND_OTP")
     .text("Re-enter phone number", "REQUEST_NUMBER");
 
-  console.log(`Sending OTP to ${whatsappId} for checker ${checkerId}`);
+  console.log(`Sending OTP to checker ${checkerId}`);
   const result = await sendOTP(whatsappId, checkerId, env);
 
   if (result.status === "success") {
@@ -823,7 +829,7 @@ async function sendCompletionPrompt(ctx: Context, env: Env, telegramId: string):
       `You can relax for now while we wait for new messages to be sent to CheckMate for fact-checking. You'll receive notifications in this chat when users submit messages for checking, and you'll do the fact-checks on the Checker's Portal.\n\n✅ Use /activate to start receiving messages\n❌ Use /deactivate to stop receiving messages`
     );
   } catch (error) {
-    console.error("Error in sendCompletionPrompt:", error);
+    console.error("Error in sendCompletionPrompt:", describeError(error));
     await ctx.reply(
       "There was an error completing your onboarding. Please try again or contact support."
     );

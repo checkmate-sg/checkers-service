@@ -136,7 +136,7 @@ function extractToolArguments(response: unknown): Record<string, unknown> | null
     try {
       return JSON.parse(args) as Record<string, unknown>;
     } catch {
-      console.error("Tool call arguments were an unparseable string:", args);
+      console.error(`Tool call arguments were an unparseable string (${args.length} characters)`);
       return null;
     }
   }

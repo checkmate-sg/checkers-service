@@ -2,6 +2,7 @@ import { Bot, InlineKeyboard } from "grammy";
 
 import { DAYS_MS } from "./constants";
 import type { CheckerAPI, VoteAPI } from "./types";
+import { describeError } from "@/shared/utils/logging";
 
 /**
  * Get the reference date for inactivity calculation.
@@ -56,6 +57,6 @@ export async function updateVoteButtonText(env: Env, vote: VoteAPI): Promise<voi
     console.log(`Updated button text for vote ${vote._id}`);
   } catch (error) {
     // Don't fail the whole handler if button update fails
-    console.error(`Failed to update button text for vote ${vote._id}:`, error);
+    console.error(`Failed to update button text for vote ${vote._id}:`, describeError(error));
   }
 }

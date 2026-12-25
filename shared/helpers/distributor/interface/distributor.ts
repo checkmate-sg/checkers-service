@@ -6,7 +6,7 @@ import { SendTelegramState } from "../states/sendTeleMsg";
 import { LinkVoteState } from "../states/linkVote";
 import { UpdateCheckerState } from "../states/updateChecker";
 import { CheckerDBService } from "./db";
-import { DistributionContext } from "./context";
+import { DistributionContext, DistributionSummary } from "./context";
 import { DistributionStep } from "./step";
 import { DistributionStatus } from "./status";
 import { VoteNotifier } from "../../telegram";
@@ -87,7 +87,7 @@ export abstract class BasePollDistributor {
     let completed = 0;
     let rolledBack = 0;
     let failed = 0;
-    const contexts: DistributionContext[] = [];
+    const summaries: DistributionSummary[] = [];
 
     for (const result of results) {
       if (!isFulfilled(result)) {
@@ -96,7 +96,13 @@ export abstract class BasePollDistributor {
       }
 
       const ctx = result.value;
-      contexts.push(ctx);
+      summaries.push({
+        checkerId: ctx.checker._id!,
+        voteId: ctx.voteId,
+        step: ctx.step,
+        status: ctx.status,
+        error: ctx.error,
+      });
       switch (ctx.status) {
         case DistributionStatus.COMPLETED:
           completed++;
@@ -116,7 +122,7 @@ export abstract class BasePollDistributor {
       completed,
       rolledBack,
       failed,
-      results: contexts,
+      results: summaries,
     };
   }
 }
