@@ -139,11 +139,9 @@ export async function handleTypeformWebhook(c: Context<{ Bindings: Env }>): Prom
         }
       );
 
-      console.log(`Checker with whatsappId ${whatsappId} quiz completed with score ${quizScore}`);
+      console.log(`Checker ${result.data._id} quiz completed with score ${quizScore}`);
     } else {
-      console.warn(
-        `Checker with whatsappId ${whatsappId} not found - may not have onboarded via telegram`
-      );
+      console.warn("Checker not found for quiz response - may not have onboarded via telegram");
     }
 
     return c.json({ status: "ok" }, 200);

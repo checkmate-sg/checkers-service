@@ -31,16 +31,11 @@ export function verifyTelegramInitData(initData: string, botToken: string): Veri
     .map(([k, v]) => `${k}=${v}`)
     .join("\n");
 
-  console.log("[VerifyTelegram] Data to verify:", sorted.substring(0, 100) + "...");
-
   const hmac = crypto.createHmac("sha256", secret).update(sorted).digest("hex");
 
-  console.log("[VerifyTelegram] Expected hash:", hash);
-  console.log("[VerifyTelegram] Calculated hash:", hmac);
-
   if (hmac !== hash) {
-    console.error("[VerifyTelegram] Hash mismatch - expected:", hash, "got:", hmac);
-    console.error("[VerifyTelegram] Sorted data string:", sorted);
+    // Never log initData or its hash: together they can be replayed to sign in.
+    console.error("[VerifyTelegram] Hash mismatch");
     throw new Error("Invalid initData signature");
   }
 
@@ -71,9 +66,8 @@ export function verifyTelegramInitData(initData: string, botToken: string): Veri
   let userData;
   try {
     userData = JSON.parse(userParam);
-    console.log("[VerifyTelegram] Parsed user data:", userData);
-  } catch (error) {
-    console.error("[VerifyTelegram] Error parsing user data:", error);
+  } catch {
+    console.error("[VerifyTelegram] Error parsing user data");
     throw new Error("Invalid user data format in initData");
   }
 
@@ -82,7 +76,7 @@ export function verifyTelegramInitData(initData: string, botToken: string): Veri
     throw new Error("Missing user ID in Telegram data");
   }
 
-  console.log("[VerifyTelegram] Verification complete for user ID:", userData.id);
+  console.log("[VerifyTelegram] Verification complete");
 
   return {
     ...userData,

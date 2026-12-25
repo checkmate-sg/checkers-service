@@ -42,12 +42,6 @@ export async function middleware(request: NextRequest) {
     });
 
     console.log(`[Middleware] Token check result: `, !!token);
-    if (token) {
-      console.log(`[Middleware] Token Details: `, {
-        telegramId: token.telegramId,
-        name: token.name,
-      });
-    }
 
     // If no valid token, redirect to home page for Telegram auth with callback
     if (!token) {
@@ -64,7 +58,7 @@ export async function middleware(request: NextRequest) {
     }
 
     // Valid token exists, allow access
-    console.log(`[Middleware] Valid token found for user: `, token.telegramId);
+    console.log(`[Middleware] Valid token found for user: `, token.id);
     return NextResponse.next();
   } catch (error) {
     console.error(`[Middleware] Error checking token:`, error);
