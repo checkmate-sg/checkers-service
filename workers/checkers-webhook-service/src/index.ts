@@ -6,6 +6,7 @@ import { handleTypeformWebhook } from "./typeform";
 import { handlePollWebhook } from "./polls";
 import { handleCheckerStatsWebhook } from "./checker-stats";
 import { handleCheckGraduation } from "./check-graduation";
+import { describeError } from "@/shared/utils/logging";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -29,7 +30,7 @@ app.post("/telegram", async c => {
   try {
     return await handleUpdate(c);
   } catch (error) {
-    console.error("Webhook error:", error);
+    console.error("Webhook error:", describeError(error));
     return c.json({ error: "Internal server error" }, 500);
   }
 });

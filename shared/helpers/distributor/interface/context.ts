@@ -22,3 +22,14 @@ export interface DistributionContext {
   createdAt: Date;
   updatedAt?: Date;
 }
+
+/**
+ * What distribute() reports per checker. Callers log this and return it over
+ * HTTP, so it must not carry the checker's personal details.
+ */
+export interface DistributionSummary extends Pick<
+  DistributionContext,
+  "voteId" | "step" | "status" | "error"
+> {
+  checkerId: string;
+}

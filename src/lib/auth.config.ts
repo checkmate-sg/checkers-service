@@ -99,11 +99,6 @@ export const authConfig: NextAuthConfig = {
           console.log("[Auth Config] Attempting to verify Telegram initData");
           telegramUser = verifyTelegramInitData(initData, botToken);
           console.log("[Auth Config] Telegram verification successful");
-          console.log("[Auth Config] Parsed Telegram user:", {
-            id: telegramUser.id,
-            first_name: telegramUser.first_name,
-            username: telegramUser.username,
-          });
         } catch (err) {
           console.error("[Auth Config] Telegram initData verification failed:", err);
           console.error(
@@ -114,7 +109,6 @@ export const authConfig: NextAuthConfig = {
         }
 
         const telegramId = telegramUser.id.toString();
-        console.log("[Auth Config] Looking up user with telegramId:", telegramId);
 
         try {
           const { env } = getCloudflareContext();
@@ -130,11 +124,7 @@ export const authConfig: NextAuthConfig = {
           );
 
           if (user) {
-            console.log("[Auth Config] Found user:", {
-              id: user._id?.toString() || "",
-              name: user.name,
-              telegramId: user.telegramId || telegramId,
-            });
+            console.log("[Auth Config] Found user:", user._id?.toString() || "");
           }
 
           if (!user) {
@@ -143,7 +133,7 @@ export const authConfig: NextAuthConfig = {
           }
 
           if (!user.isOnboardingComplete) {
-            console.warn("[Auth Config] User has not completed onboarding:", telegramId);
+            console.warn("[Auth Config] User has not completed onboarding:", user._id?.toString());
             return null;
           }
 

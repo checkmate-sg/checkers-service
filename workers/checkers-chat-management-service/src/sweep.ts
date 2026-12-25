@@ -1,5 +1,6 @@
 import { Bot } from "grammy";
 import { getParameters } from "@/shared/helpers/parameters";
+import { describeError } from "@/shared/utils/logging";
 import { assessQuestion, matchFaq, resolveOutcome } from "./classify";
 import { loadFaqs } from "./faq";
 import type { CandidateMessage, FollowingMessage } from "./types";
@@ -152,7 +153,7 @@ export async function runFaqSweep(env: Env): Promise<void> {
     // switch: everything asked during an incident would be silently swallowed.
     if (shadowMode) {
       console.log(
-        `[shadow] would reply to ${candidate.messageId} (@${candidate.userName}) ` +
+        `[shadow] would reply to ${candidate.messageId} ` +
           `via "${verdict.faqId}" @ ${verdict.confidence.toFixed(2)}: ${verdict.answer}`
       );
       answeredFaqIds.add(verdict.faqId);
@@ -198,7 +199,7 @@ export async function runFaqSweep(env: Env): Promise<void> {
       console.error(
         `Failed to reply to ${candidate.messageId} (matched "${verdict.faqId}"); ` +
           `it will NOT be retried:`,
-        error
+        describeError(error)
       );
       // Correct the record: it was claimed as answered, but nothing was posted.
       // force, because this message is already claimed by this very sweep.

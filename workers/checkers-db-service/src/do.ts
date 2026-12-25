@@ -11,6 +11,7 @@ import {
   VoteAPI,
 } from "@/shared/types/schema";
 import { MAX_TARGET_DAILY_VOTES } from "@/shared/constants";
+import { summariseQuery } from "@/shared/utils/logging";
 
 import { VoteFilter } from "./types";
 
@@ -74,7 +75,7 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true, id: objectId.toString() };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, checker }, "Failed to insert checker");
+      console.error({ error, errorMessage }, "Failed to insert checker");
       return { success: false, error: errorMessage };
     }
   }
@@ -121,7 +122,10 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true, id: objectId.toString() };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, programme }, "Failed to insert programme");
+      console.error(
+        { error, errorMessage, checkerId: programme.checkerId },
+        "Failed to insert programme"
+      );
       return { success: false, error: errorMessage };
     }
   }
@@ -151,7 +155,10 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, message }, "Failed to upsert chat message");
+      console.error(
+        { error, errorMessage, chatId: message.chatId, messageId: message.messageId },
+        "Failed to upsert chat message"
+      );
       return { success: false, error: errorMessage };
     }
   }
@@ -245,7 +252,7 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter }, "Failed to find poll");
+      console.error({ error, errorMessage, ...summariseQuery(filter) }, "Failed to find poll");
       return { success: false, error: errorMessage };
     }
   }
@@ -270,7 +277,7 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter }, "Failed to find checker");
+      console.error({ error, errorMessage, ...summariseQuery(filter) }, "Failed to find checker");
       return { success: false, error: errorMessage };
     }
   }
@@ -296,7 +303,7 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true, data, total: data.length };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter }, "Failed to find checkers");
+      console.error({ error, errorMessage, ...summariseQuery(filter) }, "Failed to find checkers");
       return { success: false, error: errorMessage };
     }
   }
@@ -322,7 +329,7 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter }, "Failed to find vote");
+      console.error({ error, errorMessage, ...summariseQuery(filter) }, "Failed to find vote");
       return { success: false, error: errorMessage };
     }
   }
@@ -345,7 +352,7 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true, data };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter }, "Failed to find votes");
+      console.error({ error, errorMessage, ...summariseQuery(filter) }, "Failed to find votes");
       return { success: false, error: errorMessage };
     }
   }
@@ -370,7 +377,7 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter }, "Failed to find programme");
+      console.error({ error, errorMessage, ...summariseQuery(filter) }, "Failed to find programme");
       return { success: false, error: errorMessage };
     }
   }
@@ -396,7 +403,10 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true, data, total: data.length };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter }, "Failed to find programmes");
+      console.error(
+        { error, errorMessage, ...summariseQuery(filter) },
+        "Failed to find programmes"
+      );
       return { success: false, error: errorMessage };
     }
   }
@@ -432,7 +442,10 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter, update }, "Failed to update poll");
+      console.error(
+        { error, errorMessage, ...summariseQuery(filter, update) },
+        "Failed to update poll"
+      );
       return { success: false, error: errorMessage };
     }
   }
@@ -451,7 +464,10 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true, modifiedCount: result.modifiedCount };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter, update }, "Failed to update checker");
+      console.error(
+        { error, errorMessage, ...summariseQuery(filter, update) },
+        "Failed to update checker"
+      );
       return { success: false, error: errorMessage };
     }
   }
@@ -470,7 +486,10 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true, modifiedCount: result.modifiedCount };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter, update }, "Failed to bulk update checkers");
+      console.error(
+        { error, errorMessage, ...summariseQuery(filter, update) },
+        "Failed to bulk update checkers"
+      );
       return { success: false, error: errorMessage };
     }
   }
@@ -507,7 +526,10 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter, update }, "Failed to update vote");
+      console.error(
+        { error, errorMessage, ...summariseQuery(filter, update) },
+        "Failed to update vote"
+      );
       return { success: false, error: errorMessage };
     }
   }
@@ -526,7 +548,10 @@ export class DatabaseDurableObject extends DurableObject<Env> {
       return { success: true, modifiedCount: result.modifiedCount };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
-      console.error({ error, errorMessage, filter, update }, "Failed to update programme");
+      console.error(
+        { error, errorMessage, ...summariseQuery(filter, update) },
+        "Failed to update programme"
+      );
       return { success: false, error: errorMessage };
     }
   }
