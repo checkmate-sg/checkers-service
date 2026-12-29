@@ -7,6 +7,9 @@
   "name": "checkers-reminder-alarm-service",
   "main": "src/index.ts",
   "compatibility_date": "2025-02-24",
+  // Only reached through service bindings, queues or crons, so no public address
+  "workers_dev": false,
+  "preview_urls": false,
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true,
