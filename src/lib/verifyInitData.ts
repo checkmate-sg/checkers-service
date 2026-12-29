@@ -1,6 +1,8 @@
 // src/lib/verifyInitData.ts
 import crypto from "crypto";
 
+const MAX_AUTH_AGE_SECONDS = 24 * 60 * 60;
+
 type VerifiedTelegramData = {
   id: number;
   first_name?: string;
@@ -41,19 +43,11 @@ export function verifyTelegramInitData(initData: string, botToken: string): Veri
 
   console.log("[VerifyTelegram] Signature verification successful");
 
-  // Check auth_date to ensure the data is recent (within 24 hours)
-  const authDate = urlParams.get("auth_date");
-  if (authDate) {
-    const authTimestamp = parseInt(authDate, 10);
-    const currentTimestamp = Math.floor(Date.now() / 1000);
-    const timeDiff = currentTimestamp - authTimestamp;
-
-    // Allow 24 hours (86400 seconds) + some buffer
-    if (timeDiff > 86400) {
-      console.warn("[VerifyTelegram] Auth data is older than 24 hours");
-      // You might want to throw an error here in production
-      // throw new Error("Auth data is too old");
-    }
+  // auth_date is always present in genuine initData and is covered by the signature
+  const authDate = Number(urlParams.get("auth_date"));
+  if (!authDate || Date.now() / 1000 - authDate > MAX_AUTH_AGE_SECONDS) {
+    console.error("[VerifyTelegram] initData is missing auth_date or has expired");
+    throw new Error("Expired initData");
   }
 
   // Parse the user data from the 'user' parameter

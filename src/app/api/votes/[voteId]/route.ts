@@ -30,9 +30,10 @@ export async function GET(req: NextRequest, { params }) {
 
     const result = await env.CHECKERS_DB_SERVICE.findOneVote({
       _id: voteId,
+      checkerId: session.user.id,
     });
 
-    if (!result.success) {
+    if (!result.success || !result.data) {
       return Err.notFound();
     }
 
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest, { params }) {
     const { category, truthScore, responseCategory, commentOnResponse, ...otherFields } =
       parsedBody.data;
 
-    const filter: Filter<Vote> = { _id: voteId };
+    const filter: Filter<Vote> = { _id: voteId, checkerId: session.user.id };
 
     // Only persist truthScore when category is "info"; clear it for other categories
     const effectiveTruthScore =
