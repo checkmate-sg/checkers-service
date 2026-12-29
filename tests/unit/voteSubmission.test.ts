@@ -19,7 +19,7 @@ vi.mock("@opennextjs/cloudflare", () => ({
   getCloudflareContext: vi.fn(),
 }));
 
-import { POST } from "@/app/api/votes/[voteId]/route";
+import { GET, POST } from "@/app/api/votes/[voteId]/route";
 import { auth } from "@/auth";
 import {
   publishCheckersEvent,
@@ -29,11 +29,13 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 // Mock DB service functions
 const mockUpdateOneVote = vi.fn();
+const mockFindOneVote = vi.fn();
 
 // Setup mock env
 const mockEnv = {
   CHECKERS_DB_SERVICE: {
     updateOneVote: mockUpdateOneVote,
+    findOneVote: mockFindOneVote,
   },
 };
 
@@ -81,7 +83,7 @@ describe("Vote Submission API Route", () => {
       // Vote should be updated
       expect(mockUpdateOneVote).toHaveBeenCalledTimes(1);
       expect(mockUpdateOneVote).toHaveBeenCalledWith(
-        { _id: "vote-123" },
+        { _id: "vote-123", checkerId: "user-123" },
         expect.objectContaining({
           $set: expect.objectContaining({
             category: "scam",
@@ -105,7 +107,7 @@ describe("Vote Submission API Route", () => {
 
       expect(response.status).toBe(201);
       expect(mockUpdateOneVote).toHaveBeenCalledWith(
-        { _id: "vote-123" },
+        { _id: "vote-123", checkerId: "user-123" },
         expect.objectContaining({
           $set: expect.objectContaining({
             category: "info",
@@ -126,7 +128,7 @@ describe("Vote Submission API Route", () => {
 
       expect(response.status).toBe(201);
       expect(mockUpdateOneVote).toHaveBeenCalledWith(
-        { _id: "vote-123" },
+        { _id: "vote-123", checkerId: "user-123" },
         expect.objectContaining({
           $set: expect.objectContaining({
             category: "scam",
@@ -147,7 +149,7 @@ describe("Vote Submission API Route", () => {
 
       expect(response.status).toBe(201);
       expect(mockUpdateOneVote).toHaveBeenCalledWith(
-        { _id: "vote-123" },
+        { _id: "vote-123", checkerId: "user-123" },
         expect.objectContaining({
           $set: expect.objectContaining({
             category: "scam",
@@ -285,7 +287,7 @@ describe("Vote Submission API Route", () => {
       expect(response.status).toBe(201);
 
       expect(mockUpdateOneVote).toHaveBeenCalledWith(
-        { _id: "vote-123" },
+        { _id: "vote-123", checkerId: "user-123" },
         expect.objectContaining({
           $set: expect.objectContaining({
             category: "scam",
@@ -325,6 +327,28 @@ describe("Vote Submission API Route", () => {
         message: "Vote successfully updated",
         id: "vote-123",
       });
+    });
+  });
+
+  describe("GET", () => {
+    const getVote = () =>
+      GET(new NextRequest("http://localhost:3000/api/votes/vote-123"), {
+        params: Promise.resolve({ voteId: "vote-123" }),
+      });
+
+    it("looks up the vote for the signed-in checker", async () => {
+      mockFindOneVote.mockResolvedValue({ success: true, data: { _id: "vote-123" } });
+
+      const response = await getVote();
+
+      expect(response.status).toBe(200);
+      expect(mockFindOneVote).toHaveBeenCalledWith({ _id: "vote-123", checkerId: "user-123" });
+    });
+
+    it("returns 404 when no vote matches", async () => {
+      mockFindOneVote.mockResolvedValue({ success: true, data: undefined });
+
+      expect((await getVote()).status).toBe(404);
     });
   });
 });
