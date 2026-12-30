@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const DateTimeSchema = z.string().datetime();
+export const DateTimeSchema = z.iso.datetime();
 
 export const CategorySchema = z.enum([
   "scam",

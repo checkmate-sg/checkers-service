@@ -7,8 +7,10 @@ export const CreatePollWebhookBodySchema = z.object({
   imageUrl: z.string().nullable().optional(),
   caption: z.string().nullable().optional(),
 
-  longformResponse: z.any(),
-  shortformResponse: z.any(),
+  // zod 4 makes z.any() keys required at runtime; .optional() keeps the
+  // zod 3 behaviour where these keys may be left out.
+  longformResponse: z.any().optional(),
+  shortformResponse: z.any().optional(),
 });
 
 export const GetPollParamsSchema = z.object({
