@@ -119,5 +119,10 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json,css,md}": "prettier --write"
+  },
+  "pnpm": {
+    "overrides": {
+      "next>postcss": "^8.5.18"
+    }
   }
 }
