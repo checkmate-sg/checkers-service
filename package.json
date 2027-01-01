@@ -122,7 +122,8 @@
   },
   "pnpm": {
     "overrides": {
-      "next>postcss": "^8.5.18"
+      "next>postcss": "^8.5.18",
+      "miniflare>ws": "^8.23.4"
     }
   }
 }
